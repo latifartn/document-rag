@@ -1,0 +1,2 @@
+[console_scripts]
+rag-ocr-mcp = rag_ocr.main:main

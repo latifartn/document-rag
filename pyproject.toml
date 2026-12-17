@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-ocr-project"
+version = "0.1.0"
+description = "Local PDF ingestion and evidence-grounded question answering over ParadeDB"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp==4.1.6",
+    "ollama==0.6.3",
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1,<2",
+    "pymupdf>=1.24,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+rag-ocr-mcp = "rag_ocr.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires a configured compatible ParadeDB PostgreSQL endpoint"]
